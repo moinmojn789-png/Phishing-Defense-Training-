@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Defense Training | Security Awareness</title>
+    <meta name="description" content="Learn how to defend against phishing attacks and social engineering. Interactive awareness training module.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i> <span>PhishDefend</span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-target="hero">Home</button>
+                <button class="nav-btn" data-target="tactics">Tactics</button>
+                <button class="nav-btn" data-target="spotting">Spotting</button>
+                <button class="nav-btn" data-target="practices">Defense</button>
+                <button class="nav-btn" data-target="quiz">Quiz</button>
+            </nav>
+        </header>
+
+        <main class="content">
+            <!-- Home Section -->
+            <section id="hero" class="module-section active fade-in">
+                <div class="hero-content">
+                    <h1>Don't Take the <span class="highlight">Bait</span></h1>
+                    <p>A comprehensive training module on recognizing and defending against phishing and social engineering attacks.</p>
+                    <button class="primary-btn" onclick="navigateTo('tactics')">Start Training <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="hero-graphic float-animation">
+                    <i class="fa-solid fa-fish-fins hero-icon-large"></i>
+                    <i class="fa-solid fa-hook hero-hook"></i>
+                </div>
+            </section>
+
+            <!-- Tactics Section -->
+            <section id="tactics" class="module-section hidden fade-in">
+                <div class="section-header">
+                    <h2>The Art of Deception: <span class="highlight">Social Engineering</span></h2>
+                    <p>Attackers manipulate human psychology to bypass security.</p>
+                </div>
+                <div class="grid-cards">
+                    <div class="card hover-glow">
+                        <div class="card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <h3>Spear Phishing</h3>
+                        <p>Targeted attacks aimed at specific individuals using personalized information to appear legitimate.</p>
+                    </div>
+                    <div class="card hover-glow">
+                        <div class="card-icon"><i class="fa-solid fa-comment-sms"></i></div>
+                        <h3>Smishing</h3>
+                        <p>Phishing attacks conducted via SMS or text messages, often creating a false sense of urgency.</p>
+                    </div>
+                    <div class="card hover-glow">
+                        <div class="card-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                        <h3>Vishing</h3>
+                        <p>Voice phishing where attackers impersonate trusted entities over phone calls to steal information.</p>
+                    </div>
+                    <div class="card hover-glow">
+                        <div class="card-icon"><i class="fa-solid fa-building-shield"></i></div>
+                        <h3>Whaling</h3>
+                        <p>High-profile spear phishing targeting senior executives or wealthy individuals for massive gains.</p>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <button class="secondary-btn" onclick="navigateTo('hero')">Back</button>
+                    <button class="primary-btn" onclick="navigateTo('spotting')">Next: Spotting Fakes</button>
+                </div>
+            </section>
+
+            <!-- Spotting Section -->
+            <section id="spotting" class="module-section hidden fade-in">
+                <div class="section-header">
+                    <h2>Spotting the <span class="highlight">Fakes</span></h2>
+                    <p>Learn to identify red flags in emails and websites. Hover over the flags below for insights!</p>
+                </div>
+                <div class="anatomy-container">
+                    <div class="email-mockup">
+                        <div class="email-header">
+                            <div><strong>From:</strong> Support &lt;secur1ty@paypql-update.com&gt; <span class="red-flag" data-tooltip="Look closely at the domain name. It has misspelled words ('secur1ty', 'paypql')."><i class="fa-solid fa-flag"></i></span></div>
+                            <div><strong>Subject:</strong> URGENT: Your Account Has Been Suspended! <span class="red-flag" data-tooltip="Urgency and fear are psychological triggers used to panic victims into acting fast."><i class="fa-solid fa-flag"></i></span></div>
+                        </div>
+                        <div class="email-body">
+                            <p>Dear Customer, <span class="red-flag" data-tooltip="Generic greeting. Legitimate companies usually address you by your real name."><i class="fa-solid fa-flag"></i></span></p>
+                            <p>We detected unusual activity on your account. Please click the link below to verify your identity immediately, or your account will be permanently closed.</p>
+                            <div class="email-btn-wrapper">
+                                <a href="#" class="fake-email-btn" onclick="event.preventDefault(); showToast('Danger! This is a malicious link.')">Verify Account Now</a>
+                                <span class="red-flag" data-tooltip="Hovering over links (without clicking) reveals the true destination. Attackers use spoofed links."><i class="fa-solid fa-flag"></i></span>
+                            </div>
+                            <p>Thank you,<br>The Security Team</p>
+                        </div>
+                    </div>
+                    <div class="sidebar-tips">
+                        <h3>Real-World Examples</h3>
+                        <ul class="example-list">
+                            <li>
+                                <strong><i class="fa-solid fa-circle-exclamation"></i> The 2016 DNC Email Hack</strong>
+                                <span>Spear Phishing via a fake Google login alert that compromised critical accounts.</span>
+                            </li>
+                            <li>
+                                <strong><i class="fa-solid fa-circle-exclamation"></i> "CEO Fraud" Scams</strong>
+                                <span>Employees receiving fake emails from executives asking for immediate wire transfers.</span>
+                            </li>
+                            <li>
+                                <strong><i class="fa-solid fa-circle-exclamation"></i> Package Delivery SMS</strong>
+                                <span>Smishing texts claiming a package needs a small fee, stealing credit card details.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <button class="secondary-btn" onclick="navigateTo('tactics')">Back</button>
+                    <button class="primary-btn" onclick="navigateTo('practices')">Next: Defense Best Practices</button>
+                </div>
+            </section>
+
+            <!-- Practices Section -->
+            <section id="practices" class="module-section hidden fade-in">
+                <div class="section-header">
+                    <h2>Best Practices for <span class="highlight">Defense</span></h2>
+                    <p>Build your shield against digital threats.</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="timeline-content">
+                            <h3>1. Pause and Think</h3>
+                            <p>Don't rush. Most phishing relies on inducing a sense of urgency. Take a breath and evaluate the request logically.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div class="timeline-content">
+                            <h3>2. Verify the Source</h3>
+                            <p>If an email comes from a colleague or organization asking for sensitive info, call them directly using a known, trusted number, not the one in the email.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-mouse-pointer"></i></div>
+                        <div class="timeline-content">
+                            <h3>3. Hover Before You Click</h3>
+                            <p>Always hover your mouse cursor over links to inspect the actual URL before clicking. Check for misspellings like 'g00gle.com' instead of 'google.com'.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-lock"></i></div>
+                        <div class="timeline-content">
+                            <h3>4. Enable Multi-Factor Authentication (MFA)</h3>
+                            <p>MFA adds an essential extra layer of security, ensuring that even if your password is stolen, attackers still cannot easily access your account.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <button class="secondary-btn" onclick="navigateTo('spotting')">Back</button>
+                    <button class="primary-btn" onclick="navigateTo('quiz')">Next: Take the Quiz</button>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="module-section hidden fade-in">
+                <div class="section-header">
+                    <h2>The Phishing <span class="highlight">Challenge</span></h2>
+                    <p>Test your knowledge with these interactive scenarios.</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="progress-bar-container">
+                        <div id="quiz-progress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div id="quiz-question-container" class="quiz-question">
+                        <!-- Injected by JS -->
+                    </div>
+                    <div id="quiz-result" class="quiz-result hidden">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <div id="toast" class="toast hidden"></div>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 PhishDefend Awareness Training. For educational purposes only.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
